@@ -3,6 +3,8 @@
 This is the website of the Computational Mechanics and Materials Lab (CMML),
 University of Mississippi.
 
+**🌐 Live site: https://atishojha-404.github.io/cmml-website/**
+
 It is a **static website**. There is no server code, no database and no build
 step. You can host it for free (see [Hosting](#hosting)), and anyone who can
 edit a text file can update it.
