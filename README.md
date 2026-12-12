@@ -130,6 +130,13 @@ photos under about 300 KB (1600 px wide is plenty) so pages load fast.
 ### Add or remove a page from the menu
 Edit `nav` in `content/site.js`. Delete a line to hide a page from the menu.
 
+### Change the home page counters
+Edit `stats` in `content/home.js`. Most numbers count themselves from the
+content files (`count: "publications"`, `"members"`, `"alumni"`,
+`"collaborators"`, `"researchThrusts"`), so they stay correct when you add a
+paper or a person. To show a number you type yourself, such as an h-index, add
+an item like `{ label: "h-index", value: 25 }`. Add `suffix: "+"` to show "25+".
+
 ### Edit or turn off the welcome pop-up
 Edit `welcome` in `content/site.js`. Change `title`, `text` or `button`, or
 delete the `button` line to show only the close (×) button. Set

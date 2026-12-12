@@ -25,6 +25,27 @@ CMML.home = {
     ]
   },
 
+  /* Counter band ("CMML at a glance"). Numbers count up when scrolled into view.
+     Each item uses EITHER
+       count: "..."  = counted automatically from the content files:
+                       "publications", "members", "alumni",
+                       "collaborators", "researchThrusts"
+       value: 25     = a number you type yourself (e.g. h-index, citations)
+     suffix: "+" (optional) is added after the number, e.g. 25+
+     Delete the whole "stats" block to hide the section.             */
+  stats: {
+    eyebrow: "CMML at a glance",
+    title: "Modeling Materials Across Every Scale",
+    text: "We bring molecular dynamics, particle methods and high-performance computing together to answer practical questions about materials in extreme environments, from atoms to engineering structures.",
+    items: [
+      { label: "Publications", count: "publications" },
+      { label: "Research Thrusts", count: "researchThrusts" },
+      { label: "Current Members", count: "members" },
+      { label: "Graduated Students", count: "alumni" },
+      { label: "Collaborating Groups", count: "collaborators" }
+    ]
+  },
+
   /* "What we do" cards. "credit" is shown under the image when present. */
   cards: [
     {

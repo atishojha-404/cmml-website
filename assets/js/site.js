@@ -192,6 +192,8 @@
         "</dl></aside>" +
       "</div></section>";
 
+    html += renderStats(H.stats);
+
     html += '<section class="section section-gray"><div class="container">' +
       eyebrow("What we do") + "<h2>Research at CMML</h2>" +
       '<div class="card-grid">' + (H.cards || []).map(function (card) {
@@ -516,6 +518,61 @@
     return html;
   };
 
+  /* ---------- home page counters (settings in content/home.js) ---------- */
+
+  var statCounters = {
+    publications: function () { return ((C.publications || {}).list || []).length; },
+    members: function () { return ((C.people || {}).members || []).length; },
+    alumni: function () { return ((C.people || {}).alumni || []).length; },
+    collaborators: function () { return ((C.people || {}).collaborators || []).length; },
+    researchThrusts: function () { return ((C.research || {}).thrusts || []).length; }
+  };
+
+  function renderStats(st) {
+    if (!st || !st.items || !st.items.length) return "";
+    var items = st.items.map(function (it) {
+      var n = it.count && statCounters[it.count] ? statCounters[it.count]() : Number(it.value) || 0;
+      return '<li class="stat">' +
+        '<span class="stat-num"><span class="stat-value" data-target="' + n + '">' + n + "</span>" + esc(it.suffix || "") + "</span>" +
+        '<span class="stat-label">' + esc(it.label) + "</span></li>";
+    }).join("");
+    return '<section class="stats-band"><div class="container">' +
+      '<div class="stats-head">' + (st.eyebrow ? eyebrow(st.eyebrow) : "") +
+        (st.title ? "<h2>" + esc(st.title) + "</h2>" : "") +
+        (st.text ? "<p>" + fmt(st.text) + "</p>" : "") + "</div>" +
+      '<ul class="stats-list">' + items + "</ul></div></section>";
+  }
+
+  /* Count each number up from 0 the first time it scrolls into view. */
+  function initStats() {
+    var els = document.querySelectorAll(".stat-value");
+    if (!els.length || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    function run(el) {
+      var target = Number(el.getAttribute("data-target")) || 0;
+      var start = null, duration = 1600;
+      function step(t) {
+        if (start === null) start = t;
+        var p = Math.min((t - start) / duration, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+      });
+    }, { threshold: 0.6 });
+
+    Array.prototype.forEach.call(els, function (el) {
+      el.textContent = "0";
+      io.observe(el);
+    });
+  }
+
   /* ---------- welcome pop-up (settings in content/site.js) ---------- */
 
   function initWelcome() {
@@ -588,6 +645,7 @@
 
     if (page === "publications") initPublicationSearch();
     if (page === "news") initNewsFilter();
+    if (page === "home") initStats();
     initWelcome();
 
     /* Content is built after load, so re-apply #anchor scrolling. */
