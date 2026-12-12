@@ -130,6 +130,13 @@ photos under about 300 KB (1600 px wide is plenty) so pages load fast.
 ### Add or remove a page from the menu
 Edit `nav` in `content/site.js`. Delete a line to hide a page from the menu.
 
+### Edit or turn off the welcome pop-up
+Edit `welcome` in `content/site.js`. Change `title`, `text` or `button`, or
+delete the `button` line to show only the close (×) button. Set
+`enabled: false` to turn the pop-up off. With `showOn: "visit"` it appears once
+each time someone opens the site and stays closed while they browse. With
+`showOn: "page"` it appears on every page they open.
+
 ### Add a research thrust
 Copy a thrust block in `content/research.js` and give it a new `id`. Then add
 a matching line to the Research drop-down in `content/site.js`

@@ -482,12 +482,46 @@ code { background: var(--gray-light); padding: 0 .3em; }
   .position { padding: 24px; }
 }
 
+/* ---------- welcome pop-up ---------- */
+.welcome {
+  width: min(560px, calc(100% - 32px)); max-height: calc(100% - 32px);
+  padding: 0; border: 0; border-top: 6px solid var(--red);
+  background: var(--white); color: var(--ink);
+  box-shadow: 0 24px 60px rgba(17, 28, 56, .35);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+.welcome::backdrop { background: rgba(17, 28, 56, .72); }
+.welcome[open] { animation: welcome-in .25s ease-out; }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.welcome-body { padding: 40px 40px 36px; }
+.welcome-body .eyebrow { color: var(--red-accessible); }
+.welcome h2 {
+  font-family: var(--font-display); font-stretch: 125%; font-weight: 800;
+  font-size: var(--fs-3); line-height: 1.1; text-transform: uppercase;
+  color: var(--navy); margin: 0 0 1rem; padding-right: 32px;
+}
+.welcome p { line-height: 1.6; }
+.welcome-actions { margin: 1.5rem 0 0; }
+.welcome-close {
+  position: absolute; top: 10px; right: 10px;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; background: transparent; color: var(--navy);
+  font-size: 2rem; line-height: 1; cursor: pointer;
+}
+.welcome-close:hover { background: var(--gray-light); color: var(--red); }
+.welcome-close:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+@media (max-width: 560px) {
+  .welcome-body { padding: 32px 22px 26px; }
+  .welcome h2 { font-stretch: 100%; font-size: 1.6rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+  .welcome[open] { animation: none; }
 }
 
 @media print {
-  .utility-bar, .site-header, .site-footer, .filter-row, .pub-side { display: none; }
+  .utility-bar, .site-header, .site-footer, .filter-row, .pub-side, .welcome { display: none; }
   .page-hero, .home-hero, .cta-band { clip-path: none; background: none; color: var(--ink); }
   .page-hero h1, .cta-inner h2 { color: var(--navy); }
 }

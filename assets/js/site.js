@@ -516,6 +516,43 @@
     return html;
   };
 
+  /* ---------- welcome pop-up (settings in content/site.js) ---------- */
+
+  function initWelcome() {
+    var W = S.welcome;
+    if (!W || !W.enabled || typeof HTMLDialogElement !== "function") return;
+
+    var KEY = "cmml-welcome-seen";
+    if (W.showOn !== "page") {
+      try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: just show it */ }
+    }
+
+    var dlg = document.createElement("dialog");
+    dlg.className = "welcome";
+    dlg.setAttribute("aria-labelledby", "welcome-title");
+    dlg.innerHTML =
+      '<button type="button" class="welcome-close" aria-label="Close welcome message">&times;</button>' +
+      '<div class="welcome-body">' +
+        (W.eyebrow ? eyebrow(W.eyebrow) : "") +
+        '<h2 id="welcome-title">' + esc(W.title || "") + "</h2>" +
+        paras(W.text) +
+        (W.button && W.button.href
+          ? '<p class="welcome-actions"><a class="btn btn-red" ' + linkAttrs(W.button.href) + ">" + esc(W.button.label) + "</a></p>"
+          : "") +
+      "</div>";
+    document.body.appendChild(dlg);
+
+    function close() { dlg.close(); }
+    dlg.querySelector(".welcome-close").addEventListener("click", close);
+    /* Clicking the dark area outside the box also closes it. */
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener("close", function () { dlg.remove(); });
+
+    dlg.showModal();
+    dlg.querySelector(".welcome-close").focus();
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) { /* ignore */ }
+  }
+
   /* ---------- boot ---------- */
 
   function init() {
@@ -551,6 +588,7 @@
 
     if (page === "publications") initPublicationSearch();
     if (page === "news") initNewsFilter();
+    initWelcome();
 
     /* Content is built after load, so re-apply #anchor scrolling. */
     function jumpToHash() {

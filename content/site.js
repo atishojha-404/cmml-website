@@ -16,6 +16,23 @@ CMML.site = {
   university: "University of Mississippi",
   universityUrl: "https://olemiss.edu",
 
+  /* Welcome pop-up shown when someone opens the website.
+       enabled: true  = show it,  false = turn it off
+       showOn:  "visit" = once per visit (closing it keeps it closed while
+                          they click around; it returns next time they come)
+                "page"  = on every page they open                      */
+  welcome: {
+    enabled: true,
+    showOn: "visit",
+    eyebrow: "Welcome",
+    title: "Welcome to CMML",
+    text: [
+      "The **Computational Mechanics and Materials Lab** at the University of Mississippi is a multiscale modeling and simulation lab led by **Dr. Shan Jiang**.",
+      "We connect atoms, particles and structures to understand how materials behave under extreme loading, and to design new materials and manufacturing processes."
+    ],
+    button: { label: "Explore our research", href: "research.html" }
+  },
+
   /* Top menu. "children" makes a drop-down. Remove a line to hide a page. */
   nav: [
     { label: "Home", href: "index.html" },
